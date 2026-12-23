@@ -39,8 +39,7 @@ button{font:inherit;cursor:pointer}
 .nav button{background:transparent;border:0;color:#938875;padding:12px 19px;font:10px Arial,sans-serif;letter-spacing:2.5px;position:relative}
 .nav button.active{color:var(--gold2)}
 .nav button.active:after{content:"";position:absolute;bottom:-17px;left:18px;right:18px;height:1px;background:var(--gold)}
-section.panel{display:none;text-align:center;min-height:420px;padding:28px 10px 45px}
-section.panel.active{display:block;animation:fade .65s ease both}
+section.panel{display:block;text-align:center;min-height:420px;padding:28px 10px 45px;animation:fade .65s ease both}
 @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 h2.section-title{font-size:clamp(34px,6vw,58px);font-weight:400;margin:14px 0 18px}
 h2.section-title em{color:var(--gold2)}
@@ -79,7 +78,6 @@ h2.section-title em{color:var(--gold2)}
     <h1>Happy Birthday,<br><em>Yasser.</em></h1>
     <p class="sub">A little surprise for someone who means more than words can say.</p>
     <div class="ornament"><span>✦</span></div>
-    <button class="btn" id="surprise">Discover your surprise <span>↗</span></button>
   </header>
 
   <section class="welcome-card" aria-label="Welcome message">
@@ -88,12 +86,7 @@ h2.section-title em{color:var(--gold2)}
     <p class="copy">Some people enter your life as friends and slowly become family. You're one of those rare people, Yasser. Today, this little space is all for you — a reminder that you're appreciated, valued, and never just a friend.</p>
   </section>
 
-  <nav class="nav" aria-label="Birthday sections">
-    <button class="active" data-tab="letter">THE LETTER</button>
-    <button data-tab="cake">THE CAKE</button>
-  </nav>
-
-  <section class="panel active" id="letter">
+  <section class="panel" id="letter">
     <div class="eyebrow">A few words from the heart</div>
     <h2 class="section-title">To my <em>brother.</em></h2>
     <p class="copy">We may not share the same blood, but that has never changed what you mean to me. You've become more than a friend — you're a brother I got to choose.<br><br>Thank you for every laugh, every memory, and every moment that made our friendship what it is. I hope this new year brings you happiness, success, good health, and everything you've been wishing for.<br><br>Whatever life brings, never forget that you've got a brother in me. Keep being the amazing person you are.</p>
@@ -121,10 +114,6 @@ h2.section-title em{color:var(--gold2)}
   <div class="footer">MADE WITH RESPECT & BROTHERHOOD · HAPPY BIRTHDAY, YASSER</div>
 </main>
 <script>
-const tabs=[...document.querySelectorAll('[data-tab]')],panels=[...document.querySelectorAll('.panel')];
-function show(id){tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));panels.forEach(p=>p.classList.toggle('active',p.id===id));}
-tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
-document.getElementById('surprise').addEventListener('click',()=>{show('letter');document.getElementById('env').classList.add('open');document.getElementById('letter').scrollIntoView({behavior:'smooth',block:'start'});});
 const env=document.getElementById('env');
 function toggleEnvelope(){env.classList.toggle('open');}
 env.addEventListener('click',toggleEnvelope);
