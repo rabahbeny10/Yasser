@@ -13,6 +13,15 @@ html{scroll-behavior:smooth}
 body{margin:0;min-height:100vh;color:#f7efdf;background:radial-gradient(ellipse at 50% 15%,#392a19 0,#17110b 35%,var(--bg) 72%);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:radial-gradient(#e3c27b 0.6px,transparent .6px);background-size:27px 27px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
 main{position:relative;z-index:1;width:min(760px,100%);margin:auto;padding:clamp(38px,8vh,76px) 18px 80px;text-align:center}
+.intro-screen{min-height:calc(100svh - 150px);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:rise 1s ease both}
+.intro-screen .rule{margin:28px auto 34px}
+.intro-screen h1{font-size:clamp(44px,10vw,84px)}
+.gift-button{min-height:56px;padding:0 34px;border:1px solid #e3c47f;background:linear-gradient(135deg,#f0d99f,#b88b4b);color:#24190c;font:11px Arial,sans-serif;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 34px #0009;transition:transform .25s,box-shadow .25s}
+.gift-button:hover{transform:translateY(-3px);box-shadow:0 16px 40px #d7b36a44}
+.gift-button:focus-visible{outline:2px solid var(--gold2);outline-offset:5px}
+.surprise-stage{display:none;animation:rise .9s ease both}
+.surprise-stage.show{display:block}
+
 .eyebrow{font:10px/1.4 Arial,sans-serif;letter-spacing:5px;text-transform:uppercase;color:#b99a60;margin-bottom:18px}
 h1{margin:0;font-size:clamp(42px,9vw,76px);font-weight:400;line-height:1.03;letter-spacing:-2px;text-shadow:0 8px 40px #d7b36a26}
 h1 span{display:block;color:var(--gold2);font-style:italic;margin-top:5px}
@@ -65,9 +74,13 @@ h1 span{display:block;color:var(--gold2);font-style:italic;margin-top:5px}
 </head>
 <body>
 <main>
-  <h1>Happy Birthday<span>Yasser</span></h1>
-  <div class="rule"></div>
+  <section class="intro-screen" id="introScreen">
+    <h1>Happy Birthday<span>Yasser</span></h1>
+    <div class="rule"></div>
+    <button class="gift-button" id="openGiftButton" type="button">OPEN YOUR GIFT</button>
+  </section>
 
+  <div class="surprise-stage" id="surpriseStage">
   <div class="envelope-wrap" id="envelopeWrap">
     <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the birthday envelope">
       <div class="envelope-back"></div>
@@ -97,8 +110,16 @@ h1 span{display:block;color:var(--gold2);font-style:italic;margin-top:5px}
     <button class="action" id="blowButton" type="button">Blow out the candles ✦</button>
     <p id="wish" aria-live="polite"></p>
   </section>
+  </div>
 </main>
 <script>
+const introScreen=document.getElementById('introScreen');
+const surpriseStage=document.getElementById('surpriseStage');
+document.getElementById('openGiftButton').addEventListener('click',()=>{
+  introScreen.style.display='none';
+  surpriseStage.classList.add('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
 const envelope=document.getElementById('envelope');
 const envelopeWrap=document.getElementById('envelopeWrap');
 const cakeSection=document.getElementById('cakeSection');
