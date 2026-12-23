@@ -15,21 +15,21 @@ main{position:relative;z-index:1;width:min(760px,100%);margin:auto;padding:65px 
 h1{font-size:clamp(42px,9vw,78px);font-weight:400;line-height:1.05;letter-spacing:-1.8px;margin:15px 0 20px;text-shadow:0 5px 35px #d9b66e22}
 h1 span{color:var(--gold);font-style:italic}
 .gold-line{width:66px;height:1px;background:var(--gold);margin:0 auto 24px}
-.envelope-stage{width:min(370px,94vw);height:480px;margin:0 auto;position:relative;perspective:1000px}
-.paper{position:absolute;z-index:3;left:5%;width:90%;bottom:55px;height:0;overflow:hidden;opacity:0;background:linear-gradient(155deg,#fff8e9,#e9d9b9);color:#332719;box-shadow:0 10px 35px #0008;border:1px solid #d5bd91;transition:height 1s ease,opacity .5s ease,bottom 1s ease}
-.paper-inner{padding:18px 18px 16px;text-align:left;font:12px/1.65 Georgia,serif}
+.envelope-stage{width:min(370px,94vw);height:400px;margin:0 auto;position:relative;perspective:1000px}
+.paper{position:absolute;z-index:2;left:5%;width:90%;bottom:100px;height:0;overflow:hidden;opacity:0;background:linear-gradient(155deg,#fff8e9,#e9d9b9);color:#332719;box-shadow:0 10px 35px #0008;border:1px solid #d5bd91;transition:height 1s ease,opacity .5s ease,bottom 1s ease}
+.paper-inner{padding:24px 21px 22px;text-align:left;font:13px/1.8 Georgia,serif}
 .paper .letter-title{text-align:center;color:#916b32;font-size:21px;font-style:italic;margin:0 0 13px}
 .paper p{margin:0 0 10px}
 .paper .sign{text-align:right;color:#916b32;font-size:16px;font-style:italic;margin-top:12px}
-.envelope-back{position:absolute;z-index:1;left:0;right:0;bottom:35px;height:390px;background:linear-gradient(145deg,#76532e,#b78c4d);border-radius:4px;box-shadow:0 25px 45px #0009}
+.envelope-back{position:absolute;z-index:1;left:0;right:0;bottom:35px;height:205px;background:linear-gradient(145deg,#76532e,#b78c4d);border-radius:4px;box-shadow:0 25px 45px #0009}
 .envelope-back:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#d1ad70,#9b713d);clip-path:polygon(0 0,50% 55%,100% 0)}
-.envelope-front{position:absolute;z-index:2;left:0;right:0;bottom:35px;height:390px;background:linear-gradient(35deg,#916b3d,#c39b5c);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:0 0 4px 4px;pointer-events:none}
-.flap{position:absolute;z-index:5;left:0;right:0;bottom:425px;height:0;border-left:185px solid transparent;border-right:185px solid transparent;border-top:150px solid #d4b477;transform-origin:50% 0;transform:rotateX(0);transition:transform .8s;filter:drop-shadow(0 3px 2px #0003)}
-.seal{position:absolute;z-index:6;left:calc(50% - 20px);bottom:205px;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6b4b27,#24180d);border:1px solid #e1c17d;color:#f2dba7;display:grid;place-items:center;font-size:17px;transition:opacity .35s}
-.envelope-stage.open .paper{height:335px;opacity:1;bottom:55px;overflow-y:auto}
+.envelope-front{position:absolute;z-index:4;left:0;right:0;bottom:35px;height:205px;background:linear-gradient(35deg,#916b3d,#c39b5c);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:0 0 4px 4px;pointer-events:none}
+.flap{position:absolute;z-index:5;left:0;right:0;bottom:239px;height:0;border-left:185px solid transparent;border-right:185px solid transparent;border-top:130px solid #d4b477;transform-origin:50% 0;transform:rotateX(0);transition:transform .8s;filter:drop-shadow(0 3px 2px #0003)}
+.seal{position:absolute;z-index:6;left:calc(50% - 20px);bottom:132px;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6b4b27,#24180d);border:1px solid #e1c17d;color:#f2dba7;display:grid;place-items:center;font-size:17px;transition:opacity .35s}
+.envelope-stage.open .paper{height:305px;opacity:1;bottom:115px}
 .envelope-stage.open .flap{transform:rotateX(180deg)}
 .envelope-stage.open .seal{opacity:0}
-.envelope-stage.open .envelope-front{z-index:2}
+.envelope-stage.open .envelope-front{z-index:4}
 .hint{color:#aa9674;font:10px Arial,sans-serif;letter-spacing:2.5px;margin-top:-5px}
 .after{display:none;animation:appear .8s ease both}
 .after.show{display:block}
@@ -50,7 +50,7 @@ h1 span{color:var(--gold);font-style:italic}
 #wish{min-height:28px;color:var(--gold);font:13px/1.8 Arial,sans-serif;margin-top:18px}
 .confetti{position:fixed;z-index:10;top:-20px;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
-@media(max-width:420px){main{padding:54px 15px 55px}.envelope-stage{height:480px}.paper-inner{padding:16px 14px;font-size:11px;line-height:1.6}.envelope-stage.open .paper{height:335px}.flap{border-left-width:47vw;border-right-width:47vw}}
+@media(max-width:420px){main{padding:54px 15px 55px}.envelope-stage{height:390px}.paper-inner{padding:20px 17px;font-size:12px;line-height:1.72}.envelope-stage.open .paper{height:300px}.flap{border-left-width:47vw;border-right-width:47vw}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
