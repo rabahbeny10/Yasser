@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080807">
-<meta name="description" content="A birthday surprise for Yasser.">
-<title>Happy Birthday, Yasser</title>
+<meta name="description" content="A birthday surprise for Bari.">
+<title>Happy Birthday, Bari</title>
 <style>
 :root{--bg:#080807;--gold:#d7b36a;--gold2:#f0d99f;--ink:#21170c;--paper:#f8f0df}
 *{box-sizing:border-box}
@@ -75,7 +75,7 @@ h1 span{display:block;color:var(--gold2);font-style:italic;margin-top:5px}
 <body>
 <main>
   <section class="intro-screen" id="introScreen">
-    <h1>Happy Birthday<span>Yasser</span></h1>
+    <h1>Happy Birthday<span>Bari</span></h1>
     <div class="rule"></div>
     <button class="gift-button" id="openGiftButton" type="button">OPEN YOUR GIFT</button>
   </section>
@@ -86,12 +86,12 @@ h1 span{display:block;color:var(--gold2);font-style:italic;margin-top:5px}
       <div class="envelope-back"></div>
       <article class="letter" aria-label="Birthday message">
         <div class="letter-kicker">A message from the heart</div>
-        <h2>To my brother, Yasser</h2>
-        <p>Happy Birthday, brother!</p>
-        <p>We may not share the same blood, but that has never changed what you mean to me. You are more than a friend — you are a brother I got to choose.</p>
-        <p>Thank you for every laugh, every memory, and every moment that made our friendship special. I am grateful to have you in my life, and I hope you never forget how much you are appreciated.</p>
-        <p>May this new year bring you happiness, success, good health, and the courage to chase every dream you have. Whatever life brings, you will always have a brother in me.</p>
-        <p class="signature">With respect and brotherhood.</p>
+        <h2>To my friend, Bari</h2>
+        <p>Happy Birthday, Bari!</p>
+        <p>I’m really glad to have you as a friend. Thank you for all the laughs, good times, and memories we’ve shared. Your friendship means a lot, and I hope we make many more great memories together.</p>
+        <p>I hope your birthday is full of happiness, fun, and everything that makes you smile. Keep being yourself, enjoy every moment, and make this year one to remember.</p>
+        <p>Wishing you success in everything you do, good health, and plenty of exciting opportunities ahead. Have an amazing birthday and an even better year!</p>
+        <p class="signature">Your friend.</p>
       </article>
       <div class="envelope-front"></div>
       <div class="flap"></div>
@@ -159,7 +159,7 @@ document.getElementById('blowButton').addEventListener('click',()=>{
   if(isBlown)return;
   isBlown=true;
   document.querySelectorAll('.flame').forEach(flame=>flame.classList.add('hidden'));
-  document.getElementById('wish').textContent='May every wish you make come true. Happy Birthday, brother!';
+  document.getElementById('wish').textContent='May every wish you make come true. Happy Birthday, Bari!';
   document.getElementById('blowButton').textContent='Wish sent ✦';
   celebrate();
 });
